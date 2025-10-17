@@ -1,4 +1,4 @@
-export default function AboutUs() {
+export default function About() {
   return (
     <div className="pt-28 bg-white min-h-screen text-center px-6">
       <h1 className="text-4xl font-bold text-gray-800 mb-6">About Coding Ninja</h1>
