@@ -1,4 +1,4 @@
-export default function ContactUs() {
+export default function Contact() {
   return (
     <div className="pt-28 bg-gray-50 min-h-screen flex flex-col items-center px-6">
       <h1 className="text-4xl font-bold text-gray-800 mb-6">Contact Us</h1>
