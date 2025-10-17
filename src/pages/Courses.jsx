@@ -1,32 +1,56 @@
-import CourseCard from "../components/CourseCard";
+import React from "react";
 
-export default function Courses() {
-  const categories = ["All", "Web Dev", "Data Science", "DSA", "Java", "C++"];
+const Courses = () => {
   const courses = [
-    { title: "Full Stack Web Development", desc: "Build dynamic websites using MERN stack." },
-    { title: "Data Science Bootcamp", desc: "Learn Python, ML & AI with projects." },
-    { title: "DSA in Java", desc: "Master algorithms and problem-solving." },
-    { title: "C++ Foundation", desc: "Learn coding from scratch." },
+    {
+      title: "Full Stack Web Development",
+      desc: "Learn HTML, CSS, JavaScript, React, Node.js and build full web apps.",
+      duration: "6 Months",
+    },
+    {
+      title: "Data Science & Machine Learning",
+      desc: "Master Python, Pandas, Numpy, and ML algorithms with real projects.",
+      duration: "8 Months",
+    },
+    {
+      title: "Frontend Development",
+      desc: "Become an expert in HTML, CSS, React, and Tailwind.",
+      duration: "4 Months",
+    },
+    {
+      title: "Java with DSA",
+      desc: "Learn Java programming and Data Structures from basics to advanced.",
+      duration: "5 Months",
+    },
   ];
 
   return (
-    <div className="pt-28 bg-gray-50 min-h-screen">
-      <h1 className="text-center text-4xl font-bold mb-10 text-gray-800">Explore Our Courses</h1>
-      <div className="flex justify-center mb-8 flex-wrap gap-3">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            className="px-5 py-2 bg-white border rounded-lg shadow-sm hover:bg-orange-500 hover:text-white transition-all"
+    <div className="pt-24 pb-10 px-4 bg-gray-50 min-h-screen">
+      <h1 className="text-3xl font-bold text-center text-orange-600 mb-8">
+        📚 Our Courses
+      </h1>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 container mx-auto">
+        {courses.map((course, index) => (
+          <div
+            key={index}
+            className="bg-white shadow-lg rounded-2xl p-6 hover:shadow-2xl transition duration-300"
           >
-            {cat}
-          </button>
-        ))}
-      </div>
-      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 px-6">
-        {courses.map((c, i) => (
-          <CourseCard key={i} title={c.title} desc={c.desc} />
+            <h2 className="text-xl font-semibold text-gray-800 mb-2">
+              {course.title}
+            </h2>
+            <p className="text-gray-600 mb-4">{course.desc}</p>
+            <p className="text-sm font-medium text-orange-600">
+              Duration: {course.duration}
+            </p>
+            <button className="mt-4 px-5 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition">
+              Enroll Now
+            </button>
+          </div>
         ))}
       </div>
     </div>
   );
-}
+};
+
+export default Courses;

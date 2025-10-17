@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -12,26 +13,27 @@ const Navbar = () => {
 
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center space-x-8 text-gray-700 font-medium">
-          <a href="/" className="hover:text-orange-600">Home</a>
-          <a href="/courses" className="hover:text-orange-600">Courses</a>
-          <a href="/bootcamp" className="hover:text-orange-600">Job Bootcamp</a>
-          <a href="/about" className="hover:text-orange-600">About</a>
-          <a href="/contact" className="hover:text-orange-600">Contact</a>
+          <Link to="/" className="hover:text-orange-600">Home</Link>
+          <Link to="/courses" className="hover:text-orange-600">Courses</Link>
+          <Link to="/jobbootcamp" className="hover:text-orange-600">Job Bootcamp</Link>
+          <Link to="/about" className="hover:text-orange-600">About</Link>
+          <Link to="/contact" className="hover:text-orange-600">Contact</Link>
+          <Link to="/certificate" className="hover:text-orange-600">Certificate</Link>
 
           {/* Login & Signup Buttons */}
           <div className="flex space-x-4">
-            <a
-              href="/login"
+            <Link
+              to="/login"
               className="px-4 py-2 border border-orange-600 text-orange-600 rounded-lg hover:bg-orange-600 hover:text-white transition"
             >
               Login
-            </a>
-            <a
-              href="/signup"
+            </Link>
+            <Link
+              to="/signup"
               className="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition"
             >
               Signup
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -47,26 +49,29 @@ const Navbar = () => {
       {/* Mobile Dropdown Menu */}
       {open && (
         <ul className="md:hidden bg-white shadow-md p-4 space-y-4 text-gray-700 font-medium">
-          <li><a href="/" className="block hover:text-orange-600">Home</a></li>
-          <li><a href="/courses" className="block hover:text-orange-600">Courses</a></li>
-          <li><a href="/bootcamp" className="block hover:text-orange-600">Job Bootcamp</a></li>
-          <li><a href="/about" className="block hover:text-orange-600">About</a></li>
-          <li><a href="/contact" className="block hover:text-orange-600">Contact</a></li>
+          <Link to="/" onClick={() => setOpen(false)}>Home</Link>
+          <Link to="/courses" onClick={() => setOpen(false)}>Courses</Link>
+          <Link to="/jobbootcamp" onClick={() => setOpen(false)}>Job Bootcamp</Link>
+          <Link to="/about" onClick={() => setOpen(false)}>About</Link>
+          <Link to="/contact" onClick={() => setOpen(false)}>Contact</Link>
+          <Link to="/certificate" onClick={() => setOpen(false)}>Certificate</Link>
 
-          {/* Login & Signup Buttons for mobile */}
+          {/* Login & Signup Buttons for Mobile */}
           <div className="flex flex-col space-y-3 pt-3">
-            <a
-              href="/login"
+            <Link
+              to="/login"
               className="text-center px-4 py-2 border border-orange-600 text-orange-600 rounded-lg hover:bg-orange-600 hover:text-white transition"
+              onClick={() => setOpen(false)}
             >
               Login
-            </a>
-            <a
-              href="/signup"
+            </Link>
+            <Link
+              to="/signup"
               className="text-center px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition"
+              onClick={() => setOpen(false)}
             >
               Signup
-            </a>
+            </Link>
           </div>
         </ul>
       )}
